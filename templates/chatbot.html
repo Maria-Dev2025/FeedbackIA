@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FeedbackIA — Como foi seu atendimento?</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Como foi seu atendimento?</h1>
+      <p class="subtitle">Sua opinião nos ajuda a melhorar. Leva menos de 1 minuto.</p>
+
+      <form id="form-feedback" action="/enviar-feedback" method="POST">
+
+        <!-- Pergunta 1 -->
+        <div class="question-block">
+          <label class="question-text">Você foi bem atendido pelo colaborador?</label>
+          <div class="options" data-group="bem_atendido">
+            <button type="button" class="option-btn" data-value="sim">Sim</button>
+            <button type="button" class="option-btn" data-value="nao">Não</button>
+          </div>
+          <input type="hidden" name="bem_atendido" id="bem_atendido">
+        </div>
+
+        <!-- Pergunta 2 -->
+        <div class="question-block">
+          <label class="question-text">Seu problema foi resolvido?</label>
+          <div class="options" data-group="problema_resolvido">
+            <button type="button" class="option-btn" data-value="sim">Sim</button>
+            <button type="button" class="option-btn" data-value="nao">Não</button>
+          </div>
+          <input type="hidden" name="problema_resolvido" id="problema_resolvido">
+        </div>
+
+        <!-- Pergunta 3 -->
+        <div class="question-block">
+          <label class="question-text">De 1 a 5, qual nota você dá ao atendimento?</label>
+          <div class="options score-options" data-group="nota">
+            <button type="button" class="option-btn" data-value="1">1</button>
+            <button type="button" class="option-btn" data-value="2">2</button>
+            <button type="button" class="option-btn" data-value="3">3</button>
+            <button type="button" class="option-btn" data-value="4">4</button>
+            <button type="button" class="option-btn" data-value="5">5</button>
+          </div>
+          <input type="hidden" name="nota" id="nota">
+        </div>
+
+        <!-- Campo de texto livre, aparece se algo deu errado -->
+        <div class="question-block hidden" id="bloco-mensagem">
+          <label class="question-text">Conte o que aconteceu. Sua mensagem será registrada para análise de um colaborador.</label>
+          <textarea name="mensagem" id="mensagem" rows="4" maxlength="500" minlength="10" placeholder="Descreva seu problema aqui..."></textarea>
+          <div class="char-counter" id="char-counter">0/500 caracteres</div>
+        </div>
+
+        <input type="hidden" name="nome_cliente" value="Cliente anônimo">
+
+        <button type="submit" class="btn-primary" id="btn-enviar" disabled>Enviar feedback</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+</body>
+</html>

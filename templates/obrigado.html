@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FeedbackIA — Obrigado!</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="card text-center">
+      {% if precisa_atendimento %}
+        <div class="icon-circle pending">⏳</div>
+        <h1>Mensagem registrada!</h1>
+        <p class="subtitle">
+          Sentimos muito pelo inconveniente. Um colaborador já recebeu sua mensagem
+          e entrará em contato em breve para resolver seu problema.
+        </p>
+      {% else %}
+        <div class="icon-circle success">✓</div>
+        <h1>Obrigado pelo feedback!</h1>
+        <p class="subtitle">
+          Que bom saber que você teve uma boa experiência. Continue contando com a gente!
+        </p>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

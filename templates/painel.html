@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FeedbackIA — Painel do colaborador</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="painel-header">
+    <h1>Painel do colaborador</h1>
+  </div>
+
+  <div class="painel-container">
+    <div class="filtros">
+      <a href="/painel" class="filtro-link {{ 'active' if not filtro_status else '' }}">Todos</a>
+      <a href="/painel?status=Pendente" class="filtro-link {{ 'active' if filtro_status == 'Pendente' else '' }}">Pendentes</a>
+      <a href="/painel?status=Resolvido" class="filtro-link {{ 'active' if filtro_status == 'Resolvido' else '' }}">Resolvidos</a>
+    </div>
+
+    {% if feedbacks %}
+      {% for fb in feedbacks %}
+        <a href="/painel/feedback/{{ fb.id }}" class="feedback-item">
+          <div class="feedback-info">
+            <div class="feedback-nome">{{ fb.nome_cliente }}</div>
+            {% if fb.mensagem %}
+              <div class="feedback-msg">{{ fb.mensagem[:90] }}{% if fb.mensagem|length > 90 %}...{% endif %}</div>
+            {% else %}
+              <div class="feedback-msg">Nota: {{ fb.nota }}/5 — sem mensagem adicional</div>
+            {% endif %}
+            <div class="feedback-data">{{ fb.criado_em }}</div>
+          </div>
+          <span class="badge {{ fb.status }}">{{ fb.status }}</span>
+        </a>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state">
+        <p>Nenhum feedback encontrado por aqui ainda.</p>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>

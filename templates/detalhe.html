@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FeedbackIA — Detalhe do atendimento</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <a href="/painel" class="voltar-link">&larr; Voltar ao painel</a>
+
+    <div class="card">
+      <h2>Atendimento de {{ feedback.nome_cliente }}</h2>
+
+      <div class="info-row">
+        <span class="label">Bem atendido?</span>
+        <span>{{ "Sim" if feedback.bem_atendido == "sim" else "Não" }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Problema resolvido?</span>
+        <span>{{ "Sim" if feedback.problema_resolvido == "sim" else "Não" }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Nota</span>
+        <span>{{ feedback.nota }}/5</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Status atual</span>
+        <span class="badge {{ feedback.status }}">{{ feedback.status }}</span>
+      </div>
+
+      {% if feedback.mensagem %}
+        <div class="mensagem-cliente">
+          <strong>Mensagem do cliente:</strong><br>
+          {{ feedback.mensagem }}
+        </div>
+      {% endif %}
+
+      <form action="/painel/feedback/{{ feedback.id }}/responder" method="POST">
+        <div class="question-block">
+          <label class="question-text">Resposta ao cliente (uso interno)</label>
+          <textarea name="resposta_colaborador" rows="4" placeholder="Descreva como o problema foi resolvido...">{{ feedback.resposta_colaborador or "" }}</textarea>
+        </div>
+
+        <div class="status-actions">
+          <button type="submit" name="status" value="Resolvido" class="btn-secondary resolver">Marcar como resolvido</button>
+          <button type="submit" name="status" value="Pendente" class="btn-secondary pendente">Manter pendente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
